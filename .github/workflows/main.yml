@@ -10,8 +10,8 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Install Android SDK 34
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
       - name: Build APK
         run: |
           cd launcher
@@ -24,4 +24,3 @@ jobs:
         with:
           name: cleanyourtv-launcher
           path: launcher/app/build/outputs/apk/debug/*.apk
-
